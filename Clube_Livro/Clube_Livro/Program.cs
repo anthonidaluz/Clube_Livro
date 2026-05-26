@@ -1,56 +1,62 @@
 ﻿using Clube_Livro.Compartilhado;
-using Clube_Livro.ModuloCaixa;
+using ClubeDaLeitura.ConsoleApp.ModuloCaixa;
 
-TelaCaixa telaCaixa = new TelaCaixa();
+RepositorioCaixa repositorioCaixa = new RepositorioCaixa();
+TelaCaixa telaCaixa = new TelaCaixa(repositorioCaixa);
+
 TelaPrincipal telaPrincipal = new TelaPrincipal();
 
 while (true)
 {
-    string opcaoMenuTelaPrincipal = telaPrincipal.ObterOpcaoMenuPrincipal();
+    string? opcaoMenuPrincipal = telaPrincipal.ObterOpcaoMenuPrincipal();
 
-    if (opcaoMenuTelaPrincipal == "S")
+    if (opcaoMenuPrincipal == "S")
     {
         break;
     }
 
-    if (opcaoMenuTelaPrincipal == "1") // caixas
+    if (opcaoMenuPrincipal == "1") // Caixas
     {
         string? opcaoMenuInterno = telaCaixa.ObterOpcaoMenu();
 
         if (opcaoMenuInterno == "S")
         {
-
+            break;
         }
+
         if (opcaoMenuInterno == "1")
         {
-
+            telaCaixa.Cadastrar();
         }
+
         else if (opcaoMenuInterno == "2")
         {
 
         }
+
         else if (opcaoMenuInterno == "3")
         {
 
         }
+
         else if (opcaoMenuInterno == "4")
         {
 
         }
-
     }
-    else if (opcaoMenuTelaPrincipal == "2") // revistas
+
+    else if (opcaoMenuPrincipal == "2") // Revistas
     {
 
     }
 
-    else if (opcaoMenuTelaPrincipal == "3") // amigos
-    {
-
-    }
-    else if (opcaoMenuTelaPrincipal == "4") // empréstimos
+    else if (opcaoMenuPrincipal == "3") // Amigos
     {
 
     }
 
+    else if (opcaoMenuPrincipal == "4") // Empréstimos
+    {
+
+    }
 }
