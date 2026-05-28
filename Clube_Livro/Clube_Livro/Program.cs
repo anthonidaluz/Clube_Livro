@@ -1,13 +1,18 @@
-﻿using Clube_Livro.Compartilhado;
+﻿using ClubeDaLeitura.ConsoleApp.Compartilhado;
 using ClubeDaLeitura.ConsoleApp.ModuloCaixa;
+using ClubeDaLeitura.ConsoleApp.ModuloRevista;
 
 RepositorioCaixa repositorioCaixa = new RepositorioCaixa();
+RepositorioRevista repositorioRevista = new RepositorioRevista();
+
 TelaCaixa telaCaixa = new TelaCaixa(repositorioCaixa);
+TelaRevista telaRevista = new TelaRevista(repositorioRevista, repositorioCaixa);
 
 TelaPrincipal telaPrincipal = new TelaPrincipal();
 
 while (true)
 {
+    // Menu Principal da Aplicação
     string? opcaoMenuPrincipal = telaPrincipal.ObterOpcaoMenuPrincipal();
 
     if (opcaoMenuPrincipal == "S")
@@ -15,48 +20,56 @@ while (true)
         break;
     }
 
-    if (opcaoMenuPrincipal == "1") // Caixas
+    while (true)
     {
-        string? opcaoMenuInterno = telaCaixa.ObterOpcaoMenu();
-
-        if (opcaoMenuInterno == "S")
+        if (opcaoMenuPrincipal == "1") // Caixas
         {
-            break;
+            string? opcaoMenuInterno = telaCaixa.ObterOpcaoMenu();
+
+            if (opcaoMenuInterno == "S")
+                break;
+
+            if (opcaoMenuInterno == "1")
+                telaCaixa.Cadastrar();
+
+            else if (opcaoMenuInterno == "2")
+                telaCaixa.Editar();
+
+            else if (opcaoMenuInterno == "3")
+                telaCaixa.Excluir();
+
+            else if (opcaoMenuInterno == "4")
+                telaCaixa.VisualizarTodos(true);
         }
 
-        if (opcaoMenuInterno == "1")
+        else if (opcaoMenuPrincipal == "2") // Revistas
         {
-            telaCaixa.Cadastrar();
+            string? opcaoMenuInterno = telaRevista.ObterOpcaoMenu();
+
+            if (opcaoMenuInterno == "S")
+                break;
+
+            if (opcaoMenuInterno == "1")
+                telaRevista.Cadastrar();
+
+            else if (opcaoMenuInterno == "2")
+                telaRevista.Editar();
+
+            else if (opcaoMenuInterno == "3")
+                telaRevista.Excluir();
+
+            else if (opcaoMenuInterno == "4")
+                telaRevista.VisualizarTodos(true);
         }
 
-        else if (opcaoMenuInterno == "2")
+        else if (opcaoMenuPrincipal == "3") // Amigos
         {
 
         }
 
-        else if (opcaoMenuInterno == "3")
+        else if (opcaoMenuPrincipal == "4") // Empréstimos
         {
 
         }
-
-        else if (opcaoMenuInterno == "4")
-        {
-
-        }
-    }
-
-    else if (opcaoMenuPrincipal == "2") // Revistas
-    {
-
-    }
-
-    else if (opcaoMenuPrincipal == "3") // Amigos
-    {
-
-    }
-
-    else if (opcaoMenuPrincipal == "4") // Empréstimos
-    {
-
     }
 }

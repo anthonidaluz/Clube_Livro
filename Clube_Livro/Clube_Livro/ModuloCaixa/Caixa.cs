@@ -1,22 +1,40 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿using Clube_Livro.Utilidades;
+using ClubeDaLeitura.ConsoleApp.Utilidades;
 
-namespace Clube_Livro.ModuloCaixa
+namespace ClubeDaLeitura.ConsoleApp.ModuloCaixa;
+
+/*
+    ● Campos obrigatórios:
+        ○ Etiqueta (texto único, máximo 50 caracteres)
+        ○ Cor (seleção de paleta ou hexadecimal)
+        ○ Dias de empréstimo (número, padrão 7)
+
+    ● Não pode haver etiquetas duplicadas
+    ● Não permitir excluir uma caixa caso tenha revistas vinculadas
+    ● Cada caixa define o prazo máximo para empréstimo de suas revistas
+*/
+public class Caixa
 {
-    public class Caixa
+    public int Id { get; private set; }
+    public string Etiqueta { get; private set; }
+    public string Cor { get; private set; }
+    public int DiasDeEmprestimo { get; private set; }
+
+    // Construtor de Classe
+    // Toda instância que for criada PRECISA conter essas informações
+    public Caixa(string etiqueta, string cor, int diasDeEmprestimo)
     {
-        public string Etiqueta { get; private set; }
-        public string Cor { get; private set; }
+        Id = GeradorIds.ObterIdCaixa();
 
-        public int DiasDeEmprestimo { get; private set; }
+        Etiqueta = etiqueta;
+        Cor = cor;
+        DiasDeEmprestimo = diasDeEmprestimo;
+    }
 
-        public Caixa(string etiqueta, string cor, int diasDeEmprestimo)
-        {
-            Etiqueta = etiqueta;
-            Cor = cor;
-            DiasDeEmprestimo = diasDeEmprestimo;
-        }
-
+    public void Atualizar(Caixa caixaAtualizada)
+    {
+        Etiqueta = caixaAtualizada.Etiqueta;
+        Cor = caixaAtualizada.Cor;
+        DiasDeEmprestimo = caixaAtualizada.DiasDeEmprestimo;
     }
 }
