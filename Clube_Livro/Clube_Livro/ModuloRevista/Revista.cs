@@ -1,9 +1,10 @@
-﻿using Clube_Livro.Utilidades;
+﻿using Clube_Livro.Compartilhado;
+using Clube_Livro.Utilidades;
 using ClubeDaLeitura.ConsoleApp.ModuloCaixa;
 
 namespace ClubeDaLeitura.ConsoleApp.ModuloRevista;
 
-public class Revista
+public class Revista : EntidadeBase
 {
     public int Id { get; private set; }
     public string Titulo { get; private set; }
@@ -23,6 +24,16 @@ public class Revista
 
     public void Atualizar(Revista revistaAtualizada)
     {
+        Titulo = revistaAtualizada.Titulo;
+        NumeroEdicao = revistaAtualizada.NumeroEdicao;
+        AnoPublicacao = revistaAtualizada.AnoPublicacao;
+        Caixa = revistaAtualizada.Caixa;
+    }
+
+    public override void Atualizar(EntidadeBase entidadeAtualizada)
+    {
+        Revista revistaAtualizada = (Revista)entidadeAtualizada;
+
         Titulo = revistaAtualizada.Titulo;
         NumeroEdicao = revistaAtualizada.NumeroEdicao;
         AnoPublicacao = revistaAtualizada.AnoPublicacao;

@@ -5,8 +5,8 @@ using ClubeDaLeitura.ConsoleApp.ModuloRevista;
 RepositorioCaixa repositorioCaixa = new RepositorioCaixa();
 RepositorioRevista repositorioRevista = new RepositorioRevista();
 
-Caixa caixaTeste = new Caixa("Ação", "Vermelho", 5);
-Revista revistaTeste = new Revista("Action Comics", 1, 1976, caixaTeste);
+Caixa caixaTeste = new Caixa("Ação", "Black", 5);
+Revista revistaTeste = new Revista("Batman", 1, 1998, caixaTeste);
 
 repositorioCaixa.Cadastrar(caixaTeste);
 repositorioRevista.Cadastrar(revistaTeste);
@@ -18,7 +18,6 @@ TelaPrincipal telaPrincipal = new TelaPrincipal();
 
 while (true)
 {
-    // Chama o menu
     string? opcaoMenuPrincipal = telaPrincipal.ObterOpcaoMenuPrincipal();
 
     if (opcaoMenuPrincipal == "S")

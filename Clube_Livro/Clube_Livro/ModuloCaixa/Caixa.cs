@@ -1,10 +1,10 @@
-﻿using Clube_Livro.Utilidades;
+﻿using Clube_Livro.Compartilhado;
+using Clube_Livro.Utilidades;
 
 namespace ClubeDaLeitura.ConsoleApp.ModuloCaixa;
 
-public class Caixa
+public class Caixa : EntidadeBase
 {
-    public int Id { get; private set; }
     public string Etiqueta { get; private set; }
     public string Cor { get; private set; }
     public int DiasDeEmprestimo { get; private set; }
@@ -18,9 +18,10 @@ public class Caixa
         DiasDeEmprestimo = diasDeEmprestimo;
     }
 
-    public void Atualizar(Caixa caixaAtualizada)
+    public override void Atualizar(EntidadeBase entidadeAtualizada)
     {
-        Etiqueta = caixaAtualizada.Etiqueta;
+        Caixa caixaAtualizada = (Caixa)entidadeAtualizada;
+
         Cor = caixaAtualizada.Cor;
         DiasDeEmprestimo = caixaAtualizada.DiasDeEmprestimo;
     }
