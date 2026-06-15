@@ -28,7 +28,7 @@ namespace Clube_Livro.Utilidades
 
         public static int ObterIdEmprestimo()
         {
-            return contadorIdsEmprestimo;
+            return contadorIdsEmprestimo++;
         }
 
 

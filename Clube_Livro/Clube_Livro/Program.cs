@@ -1,28 +1,39 @@
-﻿using ClubeDaLeitura.ConsoleApp.Compartilhado;
+﻿using Clube_Livro.ModuloEmprestimo;
+using ClubeDaLeitura.ConsoleApp.Compartilhado;
 using ClubeDaLeitura.ConsoleApp.ModuloAmigo;
 using ClubeDaLeitura.ConsoleApp.ModuloCaixa;
+using ClubeDaLeitura.ConsoleApp.ModuloEmprestimo;
 using ClubeDaLeitura.ConsoleApp.ModuloRevista;
 
 RepositorioCaixa repositorioCaixa = new RepositorioCaixa();
 RepositorioRevista repositorioRevista = new RepositorioRevista();
 RepositorioAmigo repositorioAmigo = new RepositorioAmigo();
+RepositorioEmprestimo repositorioEmprestimo = new RepositorioEmprestimo();
 
 Caixa caixaTeste = new Caixa("Ação", "Vermelho", 5);
 Revista revistaTeste = new Revista("Action Comics", 1, 1976, caixaTeste);
 Amigo amigoTeste = new Amigo("Junior Testes", "Seu Oswaldo", "49988884444");
+Emprestimo emprestimoTeste = new Emprestimo(revistaTeste, amigoTeste);
 
 repositorioCaixa.Cadastrar(caixaTeste);
 repositorioRevista.Cadastrar(revistaTeste);
 repositorioAmigo.Cadastrar(amigoTeste);
+repositorioEmprestimo.Cadastrar(emprestimoTeste);
 
 TelaCaixa telaCaixa = new TelaCaixa("Caixa", repositorioCaixa, repositorioRevista);
 TelaRevista telaRevista = new TelaRevista("Revista", repositorioRevista, repositorioCaixa);
 TelaAmigo telaAmigo = new TelaAmigo("Amigo", repositorioAmigo);
+TelaEmprestimo telaEmprestimo = new TelaEmprestimo(
+    repositorioEmprestimo,
+    repositorioRevista,
+    repositorioAmigo
+);
 
 TelaPrincipal telaPrincipal = new TelaPrincipal();
 
 while (true)
 {
+    // Menu Principal da Aplicação
     string? opcaoMenuPrincipal = telaPrincipal.ObterOpcaoMenuPrincipal();
 
     if (opcaoMenuPrincipal == "S")
@@ -32,7 +43,7 @@ while (true)
 
     while (true)
     {
-        if (opcaoMenuPrincipal == "1")
+        if (opcaoMenuPrincipal == "1") // Caixas
         {
             string? opcaoMenuInterno = telaCaixa.ObterOpcaoMenu();
 
@@ -52,7 +63,7 @@ while (true)
                 telaCaixa.VisualizarTodos(true);
         }
 
-        else if (opcaoMenuPrincipal == "2")
+        else if (opcaoMenuPrincipal == "2") // Revistas
         {
             string? opcaoMenuInterno = telaRevista.ObterOpcaoMenu();
 
@@ -72,7 +83,7 @@ while (true)
                 telaRevista.VisualizarTodos(true);
         }
 
-        else if (opcaoMenuPrincipal == "3")
+        else if (opcaoMenuPrincipal == "3") // Amigos
         {
             string? opcaoMenuInterno = telaAmigo.ObterOpcaoMenu();
 
@@ -92,9 +103,21 @@ while (true)
                 telaAmigo.VisualizarTodos(true);
         }
 
-        else if (opcaoMenuPrincipal == "4")
+        else if (opcaoMenuPrincipal == "4") // Empréstimos
         {
+            string? opcaoMenuInterno = telaEmprestimo.ObterOpcaoMenu();
 
+            if (opcaoMenuInterno == "S")
+                break;
+
+            if (opcaoMenuInterno == "1")
+                telaEmprestimo.Abrir();
+
+            else if (opcaoMenuInterno == "2")
+                telaEmprestimo.Concluir();
+
+            else if (opcaoMenuInterno == "3")
+                telaEmprestimo.VisualizarTodos(true);
         }
     }
 }
