@@ -8,15 +8,29 @@ namespace Clube_Livro.Utilidades
     {
         private static int contadorIdsCaixa = 1;
         private static int contadorIdsRevista = 1;
+        private static int contadorIdsAmigo = 1;
+        private static int contadorIdsEmprestimo = 1;
+
         public static int ObterIdCaixa()
         {
-            return contadorIdsCaixa;
+            return contadorIdsCaixa++;
         }
 
         public static int ObterIdRevista()
         {
-            return contadorIdsRevista;
+            return contadorIdsRevista++;
         }
+
+        public static int ObterIdAmigo()
+        {
+            return contadorIdsAmigo++;
+        }
+
+        public static int ObterIdEmprestimo()
+        {
+            return contadorIdsEmprestimo;
+        }
+
 
     }
 }
